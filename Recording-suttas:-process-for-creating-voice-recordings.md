@@ -35,7 +35,7 @@ Since SC Voice we have audio support. Now we can add human-read audio.
   2. Reafir eq High pass: 85Hz Low Pass: 20kHz
   3. ffmpeg normalize EBUR128 to -19 LUFS, 6.0 LU, -0.5dB peak
   (see https://auphonic.com/blog/2013/01/07/loudness-targets-mobile-audio-podcasts-radio-tv/)
-  4. tune eq to recorder's voice Cf. (Recording an Audiobook - Episode 4 - EQ)[https://www.youtube.com/watch?v=SbrDcEv-rvI&t=420s]
+  4. tune eq to recorder's voice Cf. [Recording an Audiobook - Episode 4 - EQ](https://www.youtube.com/watch?v=SbrDcEv-rvI&t=420s)
   5. noise reduction. Reafir Subtract at present but below are other possibilities:
    * [Reafir subtract VST](https://www.reaper.fm/reaplugs/) (free, works very well but must detect silences which I have done)
    * [Izotope RX7 VST](https://splice.com/plugins/9727-rx-7-standard-vst-au-by-izotope) (paid, works wonders for breath control and click removal, industry standard)
