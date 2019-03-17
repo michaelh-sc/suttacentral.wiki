@@ -1,0 +1,71 @@
+### Background
+
+Since SC Voice we have audio support. Now we can add human-read audio.
+
+### Equipment
+- Mic: Rode Procaster
+- USB sound card: Scarlett 2i2 Focusrite
+
+### Recording Software
+- Audacity on Ubuntu
+- Install jackd for realtime kernel / correct niceness modifications
+- ffmpeg
+
+### Space
+- Ensure recording environment is silent from external noise and internal reflections.
+- Block all sound leakage points e.g. windows and construct a booth. Cf. (Booth Junky)[https://www.youtube.com/playlist?list=PLzEW-dm_vsRv6mOXrHdn1yby0UXZFftKw]
+- Note audio book recording techniques Cf. (Open Book Audio)[https://www.youtube.com/channel/UCTzUDuBF-HyouzAaS95Uorw]
+
+### Reading
+- Revise translations during reading.
+- Only read sutta title, not numbers, vaggas, etc. (Let system handle these.)
+- Do both Pali and English.
+- Check for clipping and artifacts, plosives and modify recording technique accordingly
+- Export `flac` files from Audacity at lossless
+- Sampling Rate: 44100Hz
+
+### Storage / Transport
+- Upload and share recorded files to wasabi using (cyberduck)[cyberduck.io] or aws cli
+
+### Processing
+-  Use [Aeneas](https://www.readbeyond.it/aeneas/) to create JSON timing map for segments.
+-  Michael has written a tool for postprocessing and encoding using node.js called sotam-odahati:
+  1. ffmpeg transcode FLAC to WAV 16-bit little endian mono s32le
+  2. Reafir eq High pass: 85Hz Low Pass: 20kHz
+  3. ffmpeg normalize EBUR128 to -19 LUFS, 6.0 LU, -0.5dB peak
+  (see https://auphonic.com/blog/2013/01/07/loudness-targets-mobile-audio-podcasts-radio-tv/)
+  4. tune eq to recorder's voice Cf. (Recording an Audiobook - Episode 4 - EQ)[https://www.youtube.com/watch?v=SbrDcEv-rvI&t=420s]
+  5. noise reduction. Reafir Subtract at present but below are other possibilities:
+   * [Reafir subtract VST](https://www.reaper.fm/reaplugs/) (free, works very well but must detect silences which I have done)
+   * [Izotope RX7 VST](https://splice.com/plugins/9727-rx-7-standard-vst-au-by-izotope) (paid, works wonders for breath control and click removal, industry standard)
+   * [Accusonus ERA-N](https://accusonus.com/products/audio-repair/era-noise-remover) VST (only works in Windows, paid, but has good results)
+   * [rnnoise](https://github.com/xiph/rnnoise) is amazing for sound restoration but makes it sound a bit like a phone.
+   * [noise repellant](https://github.com/lucianodato/noise-repellent) Does not have good results yet, but is a possibility if development is successful
+  6.  Compressor using Reafir Comp only if needed - ebur128 normalisation probably achieves what we want without a compressor
+
+- Segment files based on JSON map (for web).
+  1. Sort out silences between segments for flow and trim end + beginning silences accordingly
+  2. Transcode sutta and segment. See [Encoding results](https://www.xaprb.com/blog/2016/02/21/best-itunes-mp3-format/) and [Opus for audiobook](http://zderadicka.eu/opus-audio-codec-for-audio-books-and-more/):
+    * .webm opus 32kbps vbr mono quality 10
+    * .ogg opus 32kbps vbr mono quality 10 
+    * .mkv opus 32kbps mono quality 10 (I think .webm is container for this and we don't need .mkv) 
+    * .ogg vorbis 96kbs cbr -qscale:6
+    * .webm vorbis 96kbs cbr -qscale:6
+    * .mp3 mono vbr 64kbps-96kbs
+
+### Preservation
+- Maintain archive of:
+  1. raw `flac` files:
+    * whole sutta pre-processing
+    * post-processing whole sutta
+    * segments in wasabi and DigitalOcean Object storage as it has built in CDN and will allow anyone around the world to download the FLACs at a good speed
+  2. Processed .webm `opus` files (whole sutta and segmented) in DigitalOcean object storage
+
+### Naming
+- File names should be fully explicit, i.e. don’t rely on folders.
+- File names follow: language iso/author/reader/sutta number, eg. `en/sujato/mn1`
+- Separate segment numbers with colon, eg. `en/sujato/sujato/sn1.1:1`
+- Michael's suggestion: file naming regex splittable underneath sutta as folder, with step, version and named path:
+  1. `sutta_name/sutta_name-segment:number-isolang-author-step-version` e.g. `sn1.1/sn1.1-2:2-en-sujato-recording-v2.flac` 
+  2. This allows gnu sort by version, has sutta name in file, folder structure by sutta and will sort well by suttas by default filename sort. Looks unwieldy but will help and can automate filenames I hope!
+- regenerate files based on same as SC-Voice does, as it looks like SC-Voice's soundstor folder is underneath sutta folder.
