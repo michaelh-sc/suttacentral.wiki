@@ -13,8 +13,8 @@ Since SC Voice we have audio support. Now we can add human-read audio.
 
 ### Space
 - Ensure recording environment is silent from external noise and internal reflections.
-- Block all sound leakage points e.g. windows and construct a booth. Cf. (Booth Junky)[https://www.youtube.com/playlist?list=PLzEW-dm_vsRv6mOXrHdn1yby0UXZFftKw]
-- Note audio book recording techniques Cf. (Open Book Audio)[https://www.youtube.com/channel/UCTzUDuBF-HyouzAaS95Uorw]
+- Block all sound leakage points e.g. windows and construct a booth. Cf. [Booth Junky](https://www.youtube.com/playlist?list=PLzEW-dm_vsRv6mOXrHdn1yby0UXZFftKw)
+- Note audio book recording techniques Cf. [Open Book Audio](https://www.youtube.com/channel/UCTzUDuBF-HyouzAaS95Uorw)
 
 ### Reading
 - Revise translations during reading.
@@ -23,9 +23,10 @@ Since SC Voice we have audio support. Now we can add human-read audio.
 - Check for clipping and artifacts, plosives and modify recording technique accordingly
 - Export `flac` files from Audacity at lossless
 - Sampling Rate: 44100Hz
+- Record as sutta_folder/sn1.1-2_2-v1.flac in prep for complete naming convention below.
 
 ### Storage / Transport
-- Upload and share recorded files to wasabi using (cyberduck)[cyberduck.io] or aws cli
+- Upload and share recorded files to wasabi using [cyberduck](https://cyberduck.io) or aws cli
 
 ### Processing
 -  Use [Aeneas](https://www.readbeyond.it/aeneas/) to create JSON timing map for segments.
@@ -63,9 +64,10 @@ Since SC Voice we have audio support. Now we can add human-read audio.
 
 ### Naming
 - File names should be fully explicit, i.e. don’t rely on folders.
-- File names follow: language iso/author/reader/sutta number, eg. `en/sujato/mn1`
-- Separate segment numbers with colon, eg. `en/sujato/sujato/sn1.1:1`
-- Michael's suggestion: file naming regex splittable underneath sutta as folder, with step, version and named path:
-  1. `sutta_name/sutta_name-segment:number-isolang-author-step-version` e.g. `sn1.1/sn1.1-2:2-en-sujato-recording-v2.flac` 
+- Ajahn Sujato's suggestion:
+ * File names follow: language iso/author/reader/sutta number, eg. `en/sujato/mn1`
+ * Separate segment numbers with colon, eg. `en/sujato/sujato/sn1.1:1`
+- Michael's suggestion: non-bash characters, file naming regex splittable underneath sutta as folder. With step and version appended:
+  1. `suttaname/suttaname-segment_number-isolang-author-step-version` e.g. `sn1.1/sn1.1-2_2-en-sujato-record-v2.flac`
   2. This allows gnu sort by version, has sutta name in file, folder structure by sutta and will sort well by suttas by default filename sort. Looks unwieldy but will help and can automate filenames I hope!
 - regenerate files based on same as SC-Voice does, as it looks like SC-Voice's soundstor folder is underneath sutta folder.
