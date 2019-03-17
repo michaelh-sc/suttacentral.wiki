@@ -23,7 +23,7 @@ Since SC Voice we have audio support. Now we can add human-read audio.
 - Check for clipping and artifacts, plosives and modify recording technique accordingly
 - Export `flac` files from Audacity at lossless
 - Sampling Rate: 44100Hz
-- Naming convention: `en/sujato/sujato/sn1.1.flac` for whole sutta and `en/sujato/sujato/sn1.1_3v2.flac` for any retakes of segments if needed. No version number implies version 1. If only 1 version exists, implies latest.
+- Naming convention: `en/sujato/sn1.1.flac` for whole sutta and `en/sujato/sn1.1_3v2.flac` for any retakes of segments if needed. No version number implies version 1. If only 1 version exists, implies latest.
 - Create all empty .flac files beforehand and then they just get overwitten in audacity.
 
 ### Storage for in-progress work / Transport
