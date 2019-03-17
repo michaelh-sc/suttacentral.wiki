@@ -30,13 +30,13 @@ Since SC Voice we have audio support. Now we can add human-read audio.
 
 ### Processing
 -  Use [Aeneas](https://www.readbeyond.it/aeneas/) to create JSON timing map for segments.
--  Michael has written a tool for postprocessing and encoding using node.js called sotam-odahati:
-  1. ffmpeg transcode FLAC to WAV 16-bit little endian mono s32le
-  2. Reafir eq High pass: 85Hz Low Pass: 20kHz
+-  Michael has written a tool for postprocessing and encoding using node.js called sotam-odahati that does these steps:
+  1. ffmpeg transcode FLAC to WAV 32-bit little endian mono s32le
+  2. Reafir eq High pass: 85Hz Low Pass: 18kHz
   3. ffmpeg normalize EBUR128 to -19 LUFS, 6.0 LU, -0.5dB peak
-  (see https://auphonic.com/blog/2013/01/07/loudness-targets-mobile-audio-podcasts-radio-tv/)
-  4. tune eq to recorder's voice Cf. [Recording an Audiobook - Episode 4 - EQ](https://www.youtube.com/watch?v=SbrDcEv-rvI&t=420s)
-  5. noise reduction. Reafir Subtract at present but below are other possibilities:
+  Cf. [Normalisation Debate](https://auphonic.com/blog/2013/01/07/loudness-targets-mobile-audio-podcasts-radio-tv/)
+  4. Tune eq to recorder's voice Cf. [Recording an Audiobook - Episode 4 - EQ](https://www.youtube.com/watch?v=SbrDcEv-rvI&t=420s)
+  5. Noise reduction. Reafir Subtract at present but below are other possibilities:
    * [Reafir subtract VST](https://www.reaper.fm/reaplugs/) (free, works very well but must detect silences which I have done)
    * [Izotope RX7 VST](https://splice.com/plugins/9727-rx-7-standard-vst-au-by-izotope) (paid, works wonders for breath control and click removal, industry standard)
    * [Accusonus ERA-N](https://accusonus.com/products/audio-repair/era-noise-remover) VST (only works in Windows, paid, but has good results)
