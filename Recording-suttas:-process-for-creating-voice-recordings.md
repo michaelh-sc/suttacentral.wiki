@@ -67,8 +67,8 @@ Since SC Voice we have audio support. Now we can add human-read audio.
 - Ajahn Sujato's suggestion:
     1. File names follow: language iso/author/reader/sutta number, eg. `en/sujato/mn1`
     2. Separate segment numbers with colon, eg. `en/sujato/sujato/sn1.1:1`
-- Michael's suggestion: non-bash characters (underscore instead of colon), regex splittable underneath sutta as folder. With step and version appended while in progress:
-    1. In recording step `en/sujato/sujato/sn1.1` for whole sutta and `en/sujato/sujato/sn1.1_3v2` for any retakes of segments if needed. No version number implies version 1.
-    2. In later phase `suttaname/suttaname-segment_number-isolang-author-step-codec-version` 
-        e.g. `sn1.1/sn1.1-2_4-en-sujato-final-flac-v2.webm`
+- Michael's suggestion: non-bash characters (underscore instead of colon), regex splittable underneath sutta as folder. With step and version appended while being worked on:
+    1. In recording step `en/sujato/sujato/sn1.1.flac` for whole sutta and `en/sujato/sujato/sn1.1_3v2.flac` for any retakes of segments if needed. No version number implies version 1. If only 1 version exists, implies latest.
+    2. In later phase `suttaname/author/suttaname-segment_number-isolang-author-step-codec-version` 
+        e.g. `sn1.1/sujato/sn1.1-2_4-en-sujato-final-flac-v2.flac`
     3. This allows gnu sort by version (to only copy latest version), has sutta name in file without creating a folder that will take forever to load, folder structure per sutta, and will sort in default filename sorts.
